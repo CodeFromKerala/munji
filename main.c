@@ -1,4 +1,5 @@
 #include "env/env.h"
+#include "evaluator/evaluator.h"
 #include "parser/parser.h"
 #include "tokenizer/tokenizer.h"
 #include <stdio.h>
@@ -16,7 +17,7 @@ int main(int argc, char *argv[]) {
   if (argv[2]) {
     debug = 1;
   }
-  char newString[MAX_INPUT] = "print";
+  char newString[MAX_INPUT] = "munji";
   newString[5] = '\0';
   struct KeyWord *printfunc = initKeyword(5, newString);
   keywords[0] = printfunc;
@@ -25,6 +26,6 @@ int main(int argc, char *argv[]) {
   if (debug) {
     printProgram(num_tokens);
   }
-  //   printf("%d", evaluator(num_tokens));
+  lineify(num_tokens);
   return 0;
 }

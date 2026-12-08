@@ -17,5 +17,6 @@ int parse(char *filename) {
     i++;
   }
   fclose(fp);
+  fp = NULL;
   return i;
 }
