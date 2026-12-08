@@ -23,16 +23,13 @@ make
 and then run using make itself, or path to a file - use relative path or absolute path, choice is yours
 
 ```bash
-```
 make run_debug
-```
 ```
 
 or
 
 ```bash
 ./munji /PATH/TO/FILE
-```
 ```
 
 Thank you for lending your tired eyes towards this project, love you all :)
