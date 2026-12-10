@@ -15,7 +15,7 @@ char validChar[] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
 
 struct KeyWord *keywords[MAX_LINES];
 char input[MAX_LINES][MAX_LINES];
-int max_lines = 10;
+int max_lines = 0;
 
 void printProgram(int len) {
   printf("Type\tSize\tToken\n");
