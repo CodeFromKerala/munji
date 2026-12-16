@@ -31,9 +31,12 @@ extern char braces[BRACES_COUNT];
 extern char validChar[MAX_CHAR];
 extern char input[MAX_LINES][MAX_LINES];
 extern int max_lines;
+extern int current_len_keyword;
 
 struct KeyWord *initKeyword(int len, char keyword[MAX_INPUT]);
 struct Token *initToken(int type, int size, char *token);
 void cleanString(char *string);
 void printProgram(int len);
+void defKeyword(char *keyword, int len);
+
 #endif

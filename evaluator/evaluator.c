@@ -1,5 +1,7 @@
 #include "evaluator.h"
 #include "../env/env.h"
+#include "../tokenizer/tokenizer.h"
+#include "../utils/utils.h"
 #include <stdio.h>
 
 struct Token *programLines[MAX_TOKEN][MAX_LINES];
@@ -46,10 +48,24 @@ void lineify(int token_length) {
 }
 
 void run_program() {
-  int j = 0;
-  for (int i = 0; i < MAX_LINES; i++) {
+  int i = 0;
+  char c;
+  int matching = 0;
+  for (int j = 0; j < MAX_LINES; j++) {
     while (programLines[i][j]->type != 3) {
-      continue;
+      c = matchingBrace(*(programLines[i][j]->token));
+      if (programLines[i][j]->type == 2) {
+        while (*(programLines[i][j]->token) != c) {
+          if (*(programLines[i][j]->token) == *(keywords[1]->keyword)) &&
+              (programLines[i][j])->type == 5) {
+            printf("CHALAP");
+          }
+        }
+        if (!matching) {
+          printf("ERROR, character %c expected at line %d", c, j);
+          return;
+        }
+      }
     }
   }
 }

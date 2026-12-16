@@ -1,3 +1,4 @@
+#include "tokenizer.h"
 #include "../env/env.h"
 
 int isOperator(char c) {
@@ -16,6 +17,16 @@ int isBraces(char c) {
     }
   }
   return 0;
+}
+
+char matchingBrace(char c) {
+  if (c == '(')
+    return ')';
+  if (c == '{')
+    return '}';
+  if (c == '[')
+    return ']';
+  return ' ';
 }
 
 int isValidChar(char c) {

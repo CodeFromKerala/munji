@@ -16,6 +16,7 @@ char validChar[] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
 struct KeyWord *keywords[MAX_LINES];
 char input[MAX_LINES][MAX_LINES];
 int max_lines = 0;
+int current_len_keyword = 0;
 
 void printProgram(int len) {
   printf("Type\tSize\tToken\n");
@@ -56,4 +57,12 @@ struct KeyWord *initKeyword(int len, char keyword[MAX_INPUT]) {
     (newKeyword->keyword)[i] = keyword[i];
   }
   return newKeyword;
+}
+
+void defKeyword(char *keyword, int len) {
+  char returnKeywordArray[MAX_INPUT];
+  for (int i = 0; i < len; i++) {
+    returnKeywordArray[i] = *(keyword + i);
+  }
+  keywords[current_len_keyword++] = initKeyword(len, returnKeywordArray);
 }

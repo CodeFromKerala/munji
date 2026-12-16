@@ -7,5 +7,6 @@ void cleanupTokenize(int len, int keyword_len);
 int isOperator(char c);
 int isBraces(char c);
 int isValidChar(char c);
+char matchingBrace(char c);
 
 #endif

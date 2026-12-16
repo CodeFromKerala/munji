@@ -17,10 +17,9 @@ int main(int argc, char *argv[]) {
   if (argv[2]) {
     debug = 1;
   }
-  char newString[MAX_INPUT] = "munji";
-  newString[5] = '\0';
-  struct KeyWord *printfunc = initKeyword(5, newString);
-  keywords[0] = printfunc;
+  defKeyword("thodang", 7);
+  defKeyword("chalap", 6);
+  defKeyword("theerku", 6);
   int num_tokens = tokenize(input, max);
   cleanupTokenize(num_tokens, 1);
   if (debug) {

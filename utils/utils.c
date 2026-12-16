@@ -12,4 +12,5 @@ void addInt(struct IntData **intHead, struct Integer *integer) {
   while (ptr->next != NULL) {
     ptr->next = ptr;
   }
+  ptr->integer = integer;
 }
